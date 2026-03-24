@@ -158,7 +158,6 @@ export function NotificationBell({ onViewChange }: NotificationBellProps = {}) {
         );
       }
     } catch (error) {
-      console.error('Error marking all as read:', error);
     }
   };
 

@@ -200,15 +200,12 @@ export function MinimalPostModal({ onClose, onSuccess }: MinimalPostModalProps) 
       }
 
       if (postType === 'priority') {
-        const { error: transactionError } = await supabase.from('transactions').insert({
+        await supabase.from('transactions').insert({
           user_id: profile.id,
           amount: 1000,
           kind: 'prio',
           status: 'paid',
         });
-
-        if (transactionError) {
-        }
       }
 
       onSuccess(city.trim());
