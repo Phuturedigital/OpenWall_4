@@ -75,7 +75,9 @@ export function RecentNotesView({ searchQuery = '' }: RecentNotesViewProps) {
 
       if (error) throw error;
       setNotes(data || []);
-    } catch (err) {
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Failed to load notes';
+      console.warn('RecentNotesView:', message);
     } finally {
       setLoading(false);
     }
@@ -92,7 +94,7 @@ export function RecentNotesView({ searchQuery = '' }: RecentNotesViewProps) {
       .maybeSingle();
 
     if (request) {
-      setRequestStatus(request.status as any);
+      setRequestStatus(request.status as 'pending' | 'approved' | 'declined' | 'closed');
 
       if (request.status === 'approved') {
         const { data: unlock } = await supabase

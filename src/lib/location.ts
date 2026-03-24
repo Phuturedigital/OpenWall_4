@@ -49,7 +49,13 @@ export function saveLocation(location: Location | null) {
 
 export function getSavedLocation(): Location | null {
   const saved = localStorage.getItem('user_location');
-  return saved ? JSON.parse(saved) : null;
+  if (!saved) return null;
+  try {
+    return JSON.parse(saved) as Location;
+  } catch {
+    localStorage.removeItem('user_location');
+    return null;
+  }
 }
 
 export function calculateDistance(

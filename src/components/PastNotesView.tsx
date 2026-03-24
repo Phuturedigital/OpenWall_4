@@ -92,7 +92,9 @@ export function PastNotesView() {
           window.dispatchEvent(event);
         }, 500);
       }
-    } catch (err) {
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Failed to repost note';
+      alert(message);
     } finally {
       setReposting(false);
     }

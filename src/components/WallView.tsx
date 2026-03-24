@@ -166,7 +166,7 @@ export function WallView({ searchQuery = '', onSignInRequired }: WallViewProps) 
       .maybeSingle();
 
     if (request) {
-      setRequestStatus(request.status as any);
+      setRequestStatus(request.status as 'pending' | 'approved' | 'declined' | 'closed');
 
       if (request.status === 'approved') {
         const { data: unlock } = await supabase
@@ -207,7 +207,8 @@ export function WallView({ searchQuery = '', onSignInRequired }: WallViewProps) 
       .range(pageNum * NOTES_PER_PAGE, (pageNum + 1) * NOTES_PER_PAGE - 1);
 
     if (error) {
-      console.error('Error loading notes:', error);
+      setLoading(false);
+      return;
     }
 
     if (!error && data) {
@@ -300,8 +301,9 @@ export function WallView({ searchQuery = '', onSignInRequired }: WallViewProps) 
       });
 
       setUnlocked(true);
-    } catch (err) {
-      console.error('Unlock error:', err);
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : 'Failed to unlock contact';
+      alert(message);
     } finally {
       setUnlocking(false);
     }
@@ -440,7 +442,7 @@ export function WallView({ searchQuery = '', onSignInRequired }: WallViewProps) 
             const categoryLabel = getCategoryLabel(category);
             const hasAttachments = note.files && note.files.length > 0;
             const owner = isOwner(note);
-            const posterProfile = note.profiles as any;
+            const posterProfile = note.profiles;
             const posterName = posterProfile?.full_name || 'Verified User';
             const posterCity = posterProfile?.city || note.city;
 

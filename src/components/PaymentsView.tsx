@@ -20,13 +20,15 @@ export function PaymentsView() {
     if (!profile) return;
 
     setLoading(true);
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('transactions')
       .select('*')
       .eq('user_id', profile.id)
       .order('created_at', { ascending: false });
 
-    setTransactions(data || []);
+    if (!error && data) {
+      setTransactions(data);
+    }
     setLoading(false);
   }
 

@@ -22,7 +22,9 @@ export type Profile = {
   full_name: string | null;
   phone: string | null;
   company: string | null;
+  company_name: string | null;
   city: string | null;
+  area: string | null;
   daily_request_limit: number;
   role: string;
   user_type: string;
@@ -37,6 +39,13 @@ export type Profile = {
   post_visibility: string;
   last_active: string;
   created_at: string;
+  updated_at: string | null;
+  intent: string | null;
+  discovery_preference: string | null;
+  service_category: string | null;
+  services_offered: string[] | null;
+  work_mode: string | null;
+  help_needed: string[] | null;
 };
 
 export type FileAttachment = {
@@ -58,6 +67,8 @@ export type Note = {
   title: string | null;
   budget: number | null;
   city: string | null;
+  area: string | null;
+  work_mode: string | null;
   category: string | null;
   files: FileAttachment[];
   contact: ContactInfo | null;
@@ -70,7 +81,7 @@ export type Note = {
   updated_at: string;
   fulfilled_by: string | null;
   fulfilled_at: string | null;
-  profiles?: Profile;
+  profiles?: Pick<Profile, 'id' | 'full_name' | 'avatar_url' | 'city' | 'profession'> & { avatar_url?: string | null };
 };
 
 export type ConnectionRequest = {

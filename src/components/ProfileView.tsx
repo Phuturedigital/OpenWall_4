@@ -106,7 +106,22 @@ export function ProfileView() {
     setSaving(true);
     setMessage('Saving...');
 
-    const updateData: any = {
+    type ProfileUpdateData = {
+      full_name: string;
+      city: string;
+      area: string;
+      phone: string;
+      company_name: string;
+      intent: string;
+      discovery_preference: string;
+      post_visibility: string;
+      service_category?: string | null;
+      services_offered?: string[] | null;
+      work_mode?: string | null;
+      help_needed?: string[] | null;
+    };
+
+    const updateData: ProfileUpdateData = {
       full_name: fullName,
       city: city,
       area: area,

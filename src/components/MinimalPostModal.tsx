@@ -77,7 +77,7 @@ export function MinimalPostModal({ onClose, onSuccess }: MinimalPostModalProps) 
 
     for (const file of files) {
       const fileExt = file.name.split('.').pop();
-      const fileName = `${Math.random().toString(36).substring(2)}.${fileExt}`;
+      const fileName = `${crypto.randomUUID()}.${fileExt}`;
       const filePath = `${profile!.id}/${fileName}`;
 
       const { error: uploadError } = await supabase.storage

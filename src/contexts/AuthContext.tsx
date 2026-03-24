@@ -76,15 +76,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           if (event === 'SIGNED_IN' && session.user.email_confirmed_at) {
             const { data: profileData } = await supabase
               .from('profiles')
-              .select('display_name')
+              .select('full_name')
               .eq('id', session.user.id)
               .maybeSingle();
 
-            await sendWelcomeEmail(
-              session.user.id,
-              session.user.email!,
-              profileData?.display_name
-            );
+            if (session.user.email) {
+              await sendWelcomeEmail(
+                session.user.id,
+                session.user.email,
+                profileData?.full_name ?? undefined
+              );
+            }
           }
         } else {
           setProfile(null);
@@ -172,9 +174,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const resetPassword = async (email: string) => {
     try {
-      const redirectUrl = window.location.origin.includes('localhost')
-        ? 'http://localhost:5173/reset-password'
-        : `${window.location.origin}/reset-password`;
+      const redirectUrl = `${window.location.origin}/reset-password`;
 
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: redirectUrl,

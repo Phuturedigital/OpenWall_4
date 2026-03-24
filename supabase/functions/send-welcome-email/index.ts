@@ -25,43 +25,37 @@ Deno.serve(async (req: Request) => {
     const payload: WelcomeEmailPayload = await req.json();
     const { email, display_name } = payload;
 
-    // TODO: Replace with your actual email service (SendGrid, Resend, etc.)
-    // For now, we'll log the email content
-    const emailContent = {
-      to: email,
-      subject: "Welcome to NoteBoard! 🎉",
-      html: generateWelcomeEmail(display_name || email),
-    };
+    const subject = "Welcome to Openwall!";
+    const html = generateWelcomeEmail(display_name || email);
 
-    console.log("Welcome email prepared:", emailContent);
+    const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+    const FROM_EMAIL = Deno.env.get("FROM_EMAIL") || "welcome@openwall.co.za";
 
-    // Example: Send via Resend (uncomment when you have API key)
-    /*
-    const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${RESEND_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: 'welcome@yourdomain.com',
-        to: email,
-        subject: emailContent.subject,
-        html: emailContent.html,
-      }),
-    });
+    if (RESEND_API_KEY) {
+      const resendResponse = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${RESEND_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: FROM_EMAIL,
+          to: email,
+          subject,
+          html,
+        }),
+      });
 
-    if (!response.ok) {
-      throw new Error('Failed to send email via Resend');
+      if (!resendResponse.ok) {
+        const errorBody = await resendResponse.text();
+        throw new Error(`Resend API error: ${resendResponse.status} ${errorBody}`);
+      }
     }
-    */
 
     return new Response(
       JSON.stringify({
         success: true,
         message: "Welcome email sent successfully",
-        email_preview: emailContent,
       }),
       {
         status: 200,
@@ -180,10 +174,10 @@ function generateWelcomeEmail(displayName: string): string {
 <body>
   <div class="container">
     <div class="header">
-      <div class="logo">📝 NoteBoard</div>
+      <div class="logo">Openwall</div>
     </div>
-    
-    <h1>Welcome to NoteBoard!</h1>
+
+    <h1>Welcome to Openwall!</h1>
     
     <div class="greeting">
       Hi ${displayName},
@@ -192,7 +186,7 @@ function generateWelcomeEmail(displayName: string): string {
     <div class="content">
       <p>Thank you for joining NoteBoard! We're thrilled to have you as part of our community.</p>
       
-      <p>NoteBoard is your platform to connect, share, and collaborate. Whether you're posting opportunities or looking for services, we've got you covered.</p>
+      <p>Openwall is your platform to connect, share, and collaborate. Whether you're posting opportunities or looking for services, we've got you covered.</p>
     </div>
     
     <div class="features">
@@ -212,12 +206,12 @@ function generateWelcomeEmail(displayName: string): string {
     <div class="content">
       <p>If you have any questions or need assistance, feel free to reach out to our support team.</p>
       <p>Happy posting!</p>
-      <p style="font-weight: 600; color: #1f2937;">The NoteBoard Team</p>
+      <p style="font-weight: 600; color: #1f2937;">The Openwall Team</p>
     </div>
     
     <div class="footer">
-      <p>You're receiving this email because you signed up for NoteBoard.</p>
-      <p>&copy; ${new Date().getFullYear()} NoteBoard. All rights reserved.</p>
+      <p>You're receiving this email because you signed up for Openwall.</p>
+      <p>&copy; ${new Date().getFullYear()} Openwall. All rights reserved.</p>
     </div>
   </div>
 </body>

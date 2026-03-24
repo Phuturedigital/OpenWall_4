@@ -194,7 +194,7 @@ export function EnhancedAuthModal({ onClose }: AuthModalProps) {
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !loading) {
-      handleSubmit(e as any);
+      handleSubmit(e as React.FormEvent);
     }
   };
 

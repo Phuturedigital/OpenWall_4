@@ -28,6 +28,23 @@ Deno.serve(async (req: Request) => {
     });
   }
 
+  // Require admin secret to prevent accidental or unauthorized execution
+  const adminSecret = Deno.env.get("ADMIN_SECRET");
+  if (!adminSecret) {
+    return new Response(
+      JSON.stringify({ success: false, error: "Function not configured" }),
+      { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    );
+  }
+
+  const authHeader = req.headers.get("Authorization");
+  if (authHeader !== `Bearer ${adminSecret}`) {
+    return new Response(
+      JSON.stringify({ success: false, error: "Unauthorized" }),
+      { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    );
+  }
+
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
