@@ -76,7 +76,6 @@ export function RecentNotesView({ searchQuery = '' }: RecentNotesViewProps) {
       if (error) throw error;
       setNotes(data || []);
     } catch (err) {
-      console.error('Error loading recent notes:', err);
     } finally {
       setLoading(false);
     }
@@ -127,7 +126,6 @@ export function RecentNotesView({ searchQuery = '' }: RecentNotesViewProps) {
 
       setRequestStatus('pending');
     } catch (err) {
-      console.error('Error sending connection request:', err);
       alert('Failed to send connection request. Please try again.');
     } finally {
       setRequesting(false);
@@ -159,7 +157,6 @@ export function RecentNotesView({ searchQuery = '' }: RecentNotesViewProps) {
 
       setIsUnlocked(true);
     } catch (err) {
-      console.error('Error unlocking contact:', err);
       alert('Failed to unlock contact. Please try again.');
     } finally {
       setUnlocking(false);

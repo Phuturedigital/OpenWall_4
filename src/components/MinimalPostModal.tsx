@@ -196,7 +196,6 @@ export function MinimalPostModal({ onClose, onSuccess }: MinimalPostModalProps) 
       const { error: insertError } = await supabase.from('notes').insert(noteData);
 
       if (insertError) {
-        console.error('Insert error details:', insertError);
         throw insertError;
       }
 
@@ -209,14 +208,12 @@ export function MinimalPostModal({ onClose, onSuccess }: MinimalPostModalProps) 
         });
 
         if (transactionError) {
-          console.error('Transaction error:', transactionError);
         }
       }
 
       onSuccess(city.trim());
     } catch (err: any) {
-      console.error('Submit error:', err);
-      setError(err.message || err.hint || 'Failed to create note. Please check console for details.');
+      setError(err.message || err.hint || 'Failed to create note.');
     } finally {
       setLoading(false);
     }

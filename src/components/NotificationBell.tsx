@@ -113,7 +113,6 @@ export function NotificationBell({ onViewChange }: NotificationBellProps = {}) {
         setNotifications(data);
       }
     } catch (error) {
-      console.error('Error fetching notifications:', error);
     } finally {
       setLoading(false);
     }
@@ -137,7 +136,6 @@ export function NotificationBell({ onViewChange }: NotificationBellProps = {}) {
         );
       }
     } catch (error) {
-      console.error('Error marking notification as read:', error);
     }
   };
 

@@ -40,7 +40,6 @@ export function EditNoteModal({ note, onClose, onSuccess }: EditNoteModalProps) 
     setSaving(false);
 
     if (updateError) {
-      console.error('Note update error:', updateError);
       setError(`Failed to update note: ${updateError.message}`);
       return;
     }

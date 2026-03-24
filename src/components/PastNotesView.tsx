@@ -93,7 +93,6 @@ export function PastNotesView() {
         }, 500);
       }
     } catch (err) {
-      console.error('Repost error:', err);
     } finally {
       setReposting(false);
     }
